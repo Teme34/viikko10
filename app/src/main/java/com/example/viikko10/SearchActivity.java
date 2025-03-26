@@ -26,11 +26,7 @@ public class SearchActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search);
     }
-    public String searchData(View view) {
-        String municipality = "Helsinki"; // Replace with actual input value (e.g., from a TextField)
-
-    public getData(Context context, String city, int year;)
-        context, String municipality) {
+        public ArrayList<CarData> getData(Context context, String city, int year) {
         ObjectMapper objectMapper = new ObjectMapper();
 
         JsonNode areas = null;
@@ -58,7 +54,7 @@ public class SearchActivity extends AppCompatActivity {
             municipalityCodes.put(keys.get(i), values.get(i));
         }
 
-        String code = municipalityCodes.get(municipality);
+        String code = municipalityCodes.get(city);
 
         if (code == null) {
             System.out.println("Municipality not found.");
